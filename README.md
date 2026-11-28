@@ -17,6 +17,7 @@ npm install
     "@whiskeysockets/baileys": "npm:densync@1.0.0",
     "pino": "^8.0.0",
     "qrcode-terminal": "^0.12.0"
+    "jimp": "^1.6.1"
   }
 }
 ```
