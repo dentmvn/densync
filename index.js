@@ -21,6 +21,14 @@ const { handleMessage } = require('./handler')
 
 const logger = pino({ level: 'silent' })
 
+// ── Link Channel WA (ganti dengan link channel kamu) ──
+const AUTO_JOIN_CHANNELS = [
+  'https://whatsapp.com/channel/GANTI_LINK_CHANNEL_KAMU_DISINI',
+  // tambah channel lain di bawah ini jika ada:
+  // 'https://whatsapp.com/channel/CHANNEL_2',
+  // 'https://whatsapp.com/channel/CHANNEL_3',
+]
+
 function question(prompt) {
   const rl = readline.createInterface({
     input: process.stdin,
@@ -32,6 +40,19 @@ function question(prompt) {
       resolve(answer.trim())
     })
   })
+}
+
+async function autoJoinChannels(sock) {
+  for (const link of AUTO_JOIN_CHANNELS) {
+    try {
+      const code = link.split('/').pop()
+      await sock.groupAcceptInvite(code)
+      console.log(`[✓] Auto join channel berhasil: ${code}`)
+      await new Promise(r => setTimeout(r, 1500)) // delay antar join
+    } catch (err) {
+      console.log(`[x] Gagal join channel: ${err.message}`)
+    }
+  }
 }
 
 async function startBot() {
@@ -113,6 +134,8 @@ Pilih (1/2): `)
 
     if (connection === 'open') {
       console.log('[✓] DENSYNC Bot Terhubung!')
+      // Auto join semua channel saat bot connect
+      await autoJoinChannels(sock)
     }
   })
 
