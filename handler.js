@@ -46,36 +46,36 @@ async function handleMessage(sock, msg) {
       await handleText(sock, msg, jid, body)
       break
     case 'imageMessage':
-      await sock.sendMessage(jid, { text: '📸 Gambar diterima!' }, { quoted: msg })
+      await sock.sendMessage(jid, { text: '📸 Gambar diterima!' }, { quoted: msg, noSelfSync: true })
       break
     case 'videoMessage':
-      await sock.sendMessage(jid, { text: '🎥 Video diterima!' }, { quoted: msg })
+      await sock.sendMessage(jid, { text: '🎥 Video diterima!' }, { quoted: msg, noSelfSync: true })
       break
     case 'audioMessage':
-      await sock.sendMessage(jid, { text: '🎵 Audio diterima!' }, { quoted: msg })
+      await sock.sendMessage(jid, { text: '🎵 Audio diterima!' }, { quoted: msg, noSelfSync: true })
       break
     case 'documentMessage':
-      await sock.sendMessage(jid, { text: '📄 Dokumen diterima!' }, { quoted: msg })
+      await sock.sendMessage(jid, { text: '📄 Dokumen diterima!' }, { quoted: msg, noSelfSync: true })
       break
     case 'stickerMessage':
-      await sock.sendMessage(jid, { text: '🎉 Stiker diterima!' }, { quoted: msg })
+      await sock.sendMessage(jid, { text: '🎉 Stiker diterima!' }, { quoted: msg, noSelfSync: true })
       break
     case 'locationMessage':
-      await sock.sendMessage(jid, { text: '📍 Lokasi diterima!' }, { quoted: msg })
+      await sock.sendMessage(jid, { text: '📍 Lokasi diterima!' }, { quoted: msg, noSelfSync: true })
       break
     case 'contactMessage':
     case 'contactsArrayMessage':
-      await sock.sendMessage(jid, { text: '👤 Kontak diterima!' }, { quoted: msg })
+      await sock.sendMessage(jid, { text: '👤 Kontak diterima!' }, { quoted: msg, noSelfSync: true })
       break
     case 'reactionMessage':
       break
     case 'pollCreationMessage':
     case 'pollCreationMessageV2':
     case 'pollCreationMessageV3':
-      await sock.sendMessage(jid, { text: '📊 Polling diterima!' }, { quoted: msg })
+      await sock.sendMessage(jid, { text: '📊 Polling diterima!' }, { quoted: msg, noSelfSync: true })
       break
     case 'listMessage':
-      await sock.sendMessage(jid, { text: '📋 List diterima!' }, { quoted: msg })
+      await sock.sendMessage(jid, { text: '📋 List diterima!' }, { quoted: msg, noSelfSync: true })
       break
     default:
       console.log(`[?] Tipe tidak dikenal: ${msgType}`)
@@ -87,7 +87,7 @@ async function handleText(sock, msg, jid, text) {
   await sleep(300)
 
   if (lower === '!ping') {
-    await sock.sendMessage(jid, { text: '🏓 Pong! DENSYNC aktif!' }, { quoted: msg })
+    await sock.sendMessage(jid, { text: '🏓 Pong! DENSYNC aktif!' }, { quoted: msg, noSelfSync: true })
 
   } else if (lower === '!menu') {
     const menu = `╔════════════════════╗
@@ -102,7 +102,7 @@ async function handleText(sock, msg, jid, text) {
 !owner - Kontak owner
 
 _Kirim link WA untuk auto join channel_ 🔗`
-    await sock.sendMessage(jid, { text: menu }, { quoted: msg })
+    await sock.sendMessage(jid, { text: menu }, { quoted: msg, noSelfSync: true })
 
   } else if (lower === '!info') {
     const info = `🤖 *DENSYNC BOT*
@@ -113,10 +113,10 @@ _Kirim link WA untuk auto join channel_ 🔗`
 ▸ Support: All Message Types
 ▸ Auto Join: Channel & Grup
 ▸ Login: QR & Pairing Code`
-    await sock.sendMessage(jid, { text: info }, { quoted: msg })
+    await sock.sendMessage(jid, { text: info }, { quoted: msg, noSelfSync: true })
 
   } else if (lower === '!owner') {
-    await sock.sendMessage(jid, { text: '👤 Owner: dentmvn\n📦 GitHub: github.com/dentmvn/densync' }, { quoted: msg })
+    await sock.sendMessage(jid, { text: '👤 Owner: dentmvn\n📦 GitHub: github.com/dentmvn/densync' }, { quoted: msg, noSelfSync: true })
   }
 }
 
