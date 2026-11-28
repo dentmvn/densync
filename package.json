@@ -1,0 +1,14 @@
+{
+  "name": "densync",
+  "version": "1.0.0",
+  "description": "Enhanced Baileys library for WhatsApp Bot Developer",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "npm:densync@1.0.0",
+    "pino": "^8.0.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}
